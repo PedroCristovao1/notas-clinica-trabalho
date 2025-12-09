@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VidaPlus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        .header {
+            background: #3b82f6;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-danger {
+            background: #ef4444;
+        }
+        .notas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .nota-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .nota-card h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .nota-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .nota-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-small {
+            padding: 5px 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Dashboard - Notas</h1>
+        <div>
+            <span id="usuario-nome"></span>
+            <a href="../backend/logout.php" class="btn btn-danger">Sair</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <button class="btn" onclick="criarNota()">+ Nova Nota</button>
+
+        <div class="notas-grid" id="notas-container">
+            <!-- Notas serão carregadas aqui -->
+        </div>
+    </div>
+
+    <script>
+        // Carregar notas ao iniciar
+        window.onload = function() {
+            carregarNotas();
+        };
+
+        function carregarNotas() {
+            fetch('../backend/notas/api.php')
+                .then(response => response.json())
+                .then(notas => {
+                    const container = document.getElementById('notas-container');
+                    container.innerHTML = '';
+
+                    notas.forEach(nota => {
+                        const card = document.createElement('div');
+                        card.className = 'nota-card';
+                        card.innerHTML = `
+                            <h3>${nota.titulo}</h3>
+                            <p>${nota.conteudo}</p>
+                            <div class="nota-actions">
+                                <button class="btn btn-small" onclick="editarNota(${nota.id})">Editar</button>
+                                <button class="btn btn-small btn-danger" onclick="deletarNota(${nota.id})">Deletar</button>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                })
+                .catch(error => console.error('Erro ao carregar notas:', error));
+        }
+
+        function criarNota() {
+            const titulo = prompt('Título da nota:');
+            const conteudo = prompt('Conteúdo da nota:');
+
+            if (titulo && conteudo) {
+                fetch('../backend/notas/api.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({titulo, conteudo})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Nota criada com sucesso!');
+                        carregarNotas();
+                    }
+                })
+                .catch(error => console.error('Erro ao criar nota:', error));
+            }
+        }
+
+        function editarNota(id) {
+            const titulo = prompt('Novo título:');
+            const conteudo = prompt('Novo conteúdo:');
+
+            if (titulo && conteudo) {
+                fetch('../backend/notas/api.php', {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({id, titulo, conteudo})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Nota atualizada com sucesso!');
+                        carregarNotas();
+                    }
+                })
+                .catch(error => console.error('Erro ao editar nota:', error));
+            }
+        }
+
+        function deletarNota(id) {
+            if (confirm('Tem certeza que deseja deletar esta nota?')) {
+                fetch('../backend/notas/api.php', {
+                    method: 'DELETE',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({id})
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Nota deletada com sucesso!');
+                        carregarNotas();
+                    }
+                })
+                .catch(error => console.error('Erro ao deletar nota:', error));
+            }
+        }
+    </script>
+</body>
+</html>

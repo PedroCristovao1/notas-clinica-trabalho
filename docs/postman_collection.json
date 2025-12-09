@@ -1,0 +1,237 @@
+{
+  "info": {
+    "name": "VidaPlus - Sistema de Notas API",
+    "description": "Coleção de endpoints para o sistema de notas VidaPlus",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "teste@email.com",
+                  "type": "text"
+                },
+                {
+                  "key": "senha",
+                  "value": "123456",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost/Notas/backend/login_process.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "login_process.php"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/Notas/backend/logout.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "logout.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notas API",
+      "item": [
+        {
+          "name": "Listar Todas as Notas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/Notas/backend/notas/api.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "notas", "api.php"]
+            }
+          }
+        },
+        {
+          "name": "Obter Nota por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/Notas/backend/notas/api.php?id=1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "notas", "api.php"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar Nova Nota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Minha Nova Nota\",\n  \"conteudo\": \"Conteúdo da nota aqui\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/Notas/backend/notas/api.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "notas", "api.php"]
+            }
+          }
+        },
+        {
+          "name": "Atualizar Nota",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"titulo\": \"Título Atualizado\",\n  \"conteudo\": \"Conteúdo atualizado\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/Notas/backend/notas/api.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "notas", "api.php"]
+            }
+          }
+        },
+        {
+          "name": "Deletar Nota",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost/Notas/backend/notas/api.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "notas", "api.php"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notas (Form-based)",
+      "item": [
+        {
+          "name": "Listar Notas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost/Notas/backend/notas/index.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "notas", "index.php"]
+            }
+          }
+        },
+        {
+          "name": "Criar Nota (Form)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "titulo",
+                  "value": "Nova Nota",
+                  "type": "text"
+                },
+                {
+                  "key": "conteudo",
+                  "value": "Conteúdo da nota",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost/Notas/backend/notas/criar.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "notas", "criar.php"]
+            }
+          }
+        },
+        {
+          "name": "Editar Nota (Form)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "titulo",
+                  "value": "Título Editado",
+                  "type": "text"
+                },
+                {
+                  "key": "conteudo",
+                  "value": "Conteúdo editado",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost/Notas/backend/notas/editar.php",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["Notas", "backend", "notas", "editar.php"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
